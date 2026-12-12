@@ -1,34 +1,33 @@
-# Arquitectura hexagonal de ALPHA-PDS
+# Arquitectura hexagonal de ALPHA-PDS / SIGEA
 
-La decisión confirmada es separar las reglas del sistema de la interfaz y del almacenamiento. Con ello se pueden desarrollar y probar las reglas de manera aislada y cambiar la forma de entrada o de persistencia sin reescribir el dominio. En la Fase 0 existen los paquetes, no las clases, servicios ni adaptadores que se describen a continuación.
-
-## Dirección de las dependencias
+La arquitectura separa las reglas del sistema de la interfaz gráfica y del almacenamiento. Facilita probar el dominio y los servicios de forma aislada, así como sustituir un adaptador sin reescribir el núcleo.
 
 ```mermaid
 flowchart LR
-    U["Actores confirmados"] --> E["Adaptador de entrada: GUI"]
-    E --> A["Aplicación: servicios de casos de uso"]
-    A --> D["Dominio: entidades e invariantes"]
-    A --> P["Puertos: contratos abstractos de repositorio"]
-    S["Adaptadores de salida"] -->|implementan| P
-    C["Composición futura: main.py"] -.-> E
-    C -.-> A
-    C -.-> S
+    GUI["PySide6: adaptador de entrada"] --> APP["Servicios de aplicación"]
+    APP --> DOM["Dominio"]
+    APP --> P["Puertos ABC"]
+    MEM["Adaptador de salida: memoria"] -->|implementa| P
+    M["main.py: composición"] -.-> GUI
+    M -.-> APP
+    M -.-> MEM
 ```
 
-Las flechas sólidas entre paquetes representan dependencias. Los servicios reciben repositorios inyectados según sus contratos. La GUI llama a los servicios y no contiene reglas de negocio. La persistencia implementa los puertos. El dominio no depende de la GUI, de la persistencia ni de los servicios. `main.py` será la raíz de composición cuando exista una aplicación real: construirá dependencias y las inyectará, sin concentrar lógica funcional.
-
-## Módulos previstos, no implementados
-
-| Capa | Rutas orientativas | Responsabilidad |
+| Capa | Rutas | Responsabilidad |
 | --- | --- | --- |
-| Dominio | `dominio/aeronave.py`, `dominio/piloto.py`, `dominio/mision.py`, `dominio/incidencia.py` | Entidades y reglas. Las especializaciones de piloto y misión preservan el modelado confirmado. |
-| Aplicación | `aplicacion/aeronaves.py`, `aplicacion/pilotos.py`, `aplicacion/misiones.py`, `aplicacion/incidencias.py` | Validar y coordinar las operaciones confirmadas con repositorios inyectados; no decidir presentación ni almacenamiento. |
-| Puertos | Dentro de `puertos/`, contratos de repositorio según las operaciones confirmadas | Expresar las operaciones de persistencia que necesita la aplicación; no fijar una tecnología ni inventar identificadores. |
-| Entrada | Dentro de `adaptadores/gui/`, módulos por concretar | Adaptar la interacción de los actores a las llamadas a servicios; no introducir autenticación. |
-| Salida | Dentro de `adaptadores/persistencia/`, implementación en memoria propuesta | Implementar los contratos de los repositorios sin introducir una base de datos en esta fase. |
-| Composición | `main.py` futuro | Conectar adaptadores y servicios en un único punto de entrada, cuando exista. |
+| Dominio | `dominio/aeronave.py`, `piloto.py`, `mision.py`, `incidencia.py` | Entidades, especializaciones y reglas locales. |
+| Aplicación | `aplicacion/actor.py`, `servicio_aeronaves.py`, `servicio_pilotos.py`, `servicio_misiones.py`, `servicio_incidencias.py` | Coordinar casos de uso, permisos y repositorios inyectados. |
+| Puertos | `puertos/` | Cuatro contratos abstractos de repositorio, sin almacenamiento concreto. |
+| Salida | `adaptadores/persistencia/memoria.py` | Almacenamiento temporal: aeronaves por matrícula, pilotos por ID, misiones e incidencias por referencia. |
+| Entrada | `adaptadores/gui/` | PySide6, formularios, tablas, bienvenida, perfiles y estilos QSS. |
+| Composición | `main.py` | Crear una instancia por repositorio, servicios y GUI; inyectar dependencias. |
 
-Ejemplo de diseño, no implementación: si se modifica una misión, la GUI pasará la petición a un servicio. Este consultará las referencias necesarias mediante los puertos; las reglas de dominio impedirán cambiar la modalidad y la modificación no se aplicará si alguna asignación es inválida. La forma de identificar la misión para consultarla o editarla queda pendiente de aclaración, sin introducir identificadores internos.
+Las dependencias apuntan al núcleo; los servicios no dependen de adaptadores concretos, y la GUI no accede directamente a repositorios. El cambio de perfil mantiene los objetos en la misma sesión. No hay autenticación ni base de datos persistente.
 
-La [especificación vinculante](../requisitos/reglas_funcionales.md) delimita estas capas. Consulta las [decisiones técnicas](decisiones_tecnicas.md) para distinguir decisiones de propuestas, y el [plan de pruebas](../pruebas/plan_pruebas.md) para el enfoque por capas.
+## Ejemplo: modificación de misión (RF-06)
+
+La GUI envía los reemplazos a ServicioMisiones. El servicio comprueba el actor y que las entidades estén registradas. El dominio valida los tipos, la disponibilidad de una aeronave de sustitución y el instructor obligatorio cuando corresponda. La modificación se aplica únicamente cuando todos los reemplazos son válidos, manteniendo la modalidad. La selección usa la referencia de la misión, sin crear un ID interno.
+
+## Verificación y distribución
+
+Las pruebas se separan de la interfaz. Codex comunicó 63 pruebas de SIGEA superadas y 12 de infraestructura en el commit de integración; los recuentos acumulados figuran en [PLAN.md](../../PLAN.md). El ejecutable Windows se genera mediante PyInstaller siguiendo [COMPILACION.md](../../COMPILACION.md), sin modificar dominio ni servicios.
