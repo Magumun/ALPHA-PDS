@@ -1,4 +1,5 @@
-# Herramientas de desarrollo; la Fase 0 no tiene dependencias de ejecución.
+# Dependencias de ejecución y herramientas de desarrollo.
+-r requirements.txt
 pytest==8.4.2
 ruff==0.14.10
 PyYAML==6.0.3
