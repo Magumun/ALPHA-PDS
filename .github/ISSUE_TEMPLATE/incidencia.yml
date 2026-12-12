@@ -1,0 +1,28 @@
+name: Incidencia técnica
+description: Comunicar un error del proyecto o del entorno.
+title: "[Error] "
+labels: [error]
+body:
+  - type: textarea
+    id: comportamiento
+    attributes:
+      label: Comportamiento observado y esperado
+    validations:
+      required: true
+  - type: textarea
+    id: reproduccion
+    attributes:
+      label: Pasos para reproducir
+      description: Usa solo datos ficticios y no adjuntes credenciales.
+    validations:
+      required: true
+  - type: input
+    id: entorno
+    attributes:
+      label: Entorno y referencia
+      placeholder: Sistema operativo, versión de Python, rama o commit
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidencia no sensible
+      description: Añade únicamente la parte pertinente de los resultados.

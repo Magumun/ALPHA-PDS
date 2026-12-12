@@ -1,0 +1,22 @@
+name: Documentación
+description: Proponer una corrección o una mejora documental.
+title: "[Docs] "
+labels: [documentacion]
+body:
+  - type: input
+    id: documento
+    attributes:
+      label: Documento o ruta
+    validations:
+      required: true
+  - type: textarea
+    id: cambio
+    attributes:
+      label: Cambio propuesto y motivo
+    validations:
+      required: true
+  - type: textarea
+    id: comprobacion
+    attributes:
+      label: Cómo comprobar que el cambio es correcto
+      description: Indica la fuente autorizada y qué enlaces o secciones hay que verificar.

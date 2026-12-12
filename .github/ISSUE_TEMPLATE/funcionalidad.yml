@@ -1,0 +1,45 @@
+name: Funcionalidad
+description: Proponer trabajo para un requisito aprobado de ALPHA-PDS.
+title: "[RF-XX] "
+labels: [funcionalidad]
+body:
+  - type: input
+    id: requisito
+    attributes:
+      label: Identificador de requisito
+      placeholder: RF-01
+    validations:
+      required: true
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción y alcance
+      description: Indica la tarea y su relación con el requisito aprobado, sin añadir prestaciones.
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación
+    validations:
+      required: true
+  - type: textarea
+    id: dependencias
+    attributes:
+      label: Dependencias y documentación
+      description: Indica los RF, las tareas relacionadas y el apartado del repositorio que las describe.
+  - type: textarea
+    id: implementacion
+    attributes:
+      label: Lista de comprobación de implementación
+      value: |
+        - [ ] Revisar el alcance y las reglas aplicables.
+        - [ ] Preparar el cambio en la capa correspondiente.
+        - [ ] Actualizar la trazabilidad.
+  - type: textarea
+    id: pruebas
+    attributes:
+      label: Lista de comprobación de pruebas
+      value: |
+        - [ ] Ejecutar los casos previstos con datos ficticios.
+        - [ ] Registrar el resultado y la evidencia.
