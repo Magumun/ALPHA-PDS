@@ -1,1 +1,1 @@
-"""Paquete reservado para las entidades y reglas de negocio."""
+"""Entidades y reglas de negocio de PDS."""

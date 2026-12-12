@@ -1,1 +1,1 @@
-"""Paquete reservado para la futura interfaz gráfica."""
+"""Interfaz gráfica de SIGEA."""
