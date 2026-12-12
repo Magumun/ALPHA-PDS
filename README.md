@@ -1,92 +1,79 @@
-# ALPHA-PDS
+# SIGEA — Sistema Integrado de Gestión de Escuadrón Aéreo
 
-Proyecto académico de la asignatura **Proceso de Desarrollo de Software (PDS)**. El equipo ALPHA prepara un sistema de gestión de un escuadrón operativo para trabajar con aeronaves, pilotos, misiones de entrenamiento e incidencias de acuerdo con los requisitos aprobados.
+Proyecto académico de **Proceso de Desarrollo de Software (PDS)** del equipo ALPHA. SIGEA gestiona aeronaves, pilotos, misiones de entrenamiento e incidencias operativas conforme a los 16 requisitos funcionales acordados.
 
-**Estado: Fase 0 — Infraestructura. La aplicación está pendiente de implementación.** No hay interfaz gráfica, base de datos ni punto de entrada. Las comprobaciones actuales prueban el repositorio y su configuración, no los 16 requisitos funcionales.
+**Estado:** implementación y empaquetado realizados. La versión integrada incorpora las seis fases de desarrollo, interfaz gráfica PySide6 y el ejecutable para Windows x64. Codex informó 63 pruebas de SIGEA y 12 de infraestructura superadas; la ejecución en un Windows sin Python instalado no se ha comprobado.
 
-## Contexto y objetivos
+## Ejecutar SIGEA
 
-El Hito 1 documentó los requisitos y el modelado (18,25/20). El Hito 2, **Metodología e implementación**, tiene prevista su entrega el **domingo 13 de diciembre de 2026 por la noche**. Esta fase deja una base común para que los cuatro integrantes puedan programar, probar y revisar cambios sin depender de un único equipo.
+**Windows x64:** descarga [SIGEA.exe](dist/SIGEA.exe) y ábrelo con doble clic. No se necesita abrir una consola. El ejecutable incluye Qt, estilos QSS e icono propio. El funcionamiento en un equipo sin Python instalado queda sin comprobar.
 
-| Integrante | Responsabilidades previstas |
-| --- | --- |
-| Manuel | Configuración del repositorio, infraestructura y desarrollo |
-| Marcos | Diseño técnico, implementación inicial y desarrollo |
-| Pablo | Documentación, informes y desarrollo |
-| Miguel Ángel | Documentación, informes y desarrollo |
+La bienvenida permite seleccionar uno de los tres perfiles (no es autenticación):
+
+- **Responsable de Operaciones:** aeronaves, pilotos, misiones e incidencias.
+- **Responsable de Mantenimiento:** incidencias y autorización de disponibilidad.
+- **Piloto:** consulta de aeronaves, pilotos y misiones.
+
+Los datos se almacenan en memoria y se conservan al cambiar de perfil, pero no al cerrar la aplicación.
+
+## Desarrollo desde el código fuente
+
+Desde PowerShell, con Git y Python 3.12 x64 instalados:
+
+```powershell
+git clone https://github.com/Magumun/ALPHA-PDS.git
+cd ALPHA-PDS
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-dev.txt
+.\.venv\Scripts\python.exe main.py
+```
+
+En VS Code selecciona el intérprete de `.venv`. No instales dependencias en el Python global. Para reconstruir el ejecutable, consulta [COMPILACION.md](COMPILACION.md).
 
 ## Arquitectura hexagonal
 
-La interfaz invocará servicios de aplicación; estos coordinarán el dominio y utilizarán contratos de repositorio inyectados. El dominio no conocerá la interfaz ni el almacenamiento. Los adaptadores de salida implementarán los contratos. El futuro punto de entrada conectará las piezas, sin lógica de negocio.
-
 ```mermaid
 flowchart LR
-    GUI["Adaptador de entrada: interfaz gráfica"] --> APP["Aplicación: servicios"]
+    GUI["Adaptador de entrada: PySide6"] --> APP["Aplicación: servicios"]
     APP --> DOM["Dominio: entidades e invariantes"]
     APP --> P["Puertos: contratos de repositorio"]
-    PER["Adaptador de salida: almacenamiento"] -->|implementa| P
-    M["Composición futura: main.py"] -.-> GUI
+    PER["Adaptador de salida: memoria"] -->|implementa| P
+    M["Composición: main.py"] -.-> GUI
     M -.-> APP
     M -.-> PER
 ```
 
-Consulta el [diseño técnico y los módulos previstos](docs/arquitectura/arquitectura_hexagonal.md). El diagrama describe el diseño; no representa funcionalidades implementadas.
-
-| Ruta | Contenido actual |
+| Ruta | Responsabilidad |
 | --- | --- |
-| `dominio/`, `aplicacion/`, `puertos/` | Paquetes preparados, sin implementación de negocio |
-| `adaptadores/gui/`, `adaptadores/persistencia/` | Paquetes reservados para entrada y salida |
-| `tests/` | Comprobaciones de infraestructura y espacios para futuras pruebas |
-| `docs/` | Requisitos, arquitectura, diagramas, metodología, repositorio, pruebas y entrega |
-| `.github/`, `.vscode/`, `scripts/` | Automatización, plantillas, editor y preparación del entorno |
-
-## Primer día
-
-**Herramientas:** Git, Python **3.12** como referencia, Pytest y Ruff. VS Code es el editor recomendado; GitHub aloja el repositorio y ejecuta la integración continua. GitHub Desktop es opcional.
-
-1. Instala [Git](https://git-scm.com/downloads), [Python](https://www.python.org/downloads/) y, si vas a utilizarlo, [VS Code](https://code.visualstudio.com/). En Linux puede hacer falta el paquete `python3-venv` de la distribución.
-2. Acepta la invitación de GitHub. Abre [ALPHA-PDS en GitHub](https://github.com/Magumun/ALPHA-PDS) con la cuenta invitada y clona el repositorio. Abre en VS Code la carpeta clonada, no su carpeta superior.
-
-   ```text
-   git clone https://github.com/Magumun/ALPHA-PDS.git
-   cd ALPHA-PDS
-   ```
-
-3. Desde la raíz de la copia local, prepara el entorno:
-
-   **Windows (PowerShell)**
-
-   ```powershell
-   .\scripts\preparar_entorno.ps1
-   ```
-
-   **Linux/macOS (Bash) o Git Bash en Windows**
-
-   ```bash
-   bash scripts/preparar_entorno.sh
-   ```
-
-4. En VS Code, abre la paleta con **Ctrl+Mayús+P** (o **Cmd+Mayús+P** en macOS), elige **Python: Select Interpreter** y selecciona `.venv`. Si no aparece, indica `.venv/Scripts/python.exe` en Windows o `.venv/bin/python` en Linux/macOS. Las extensiones de Python, Pylance, Ruff y GitHub Pull Requests se recomiendan, no se imponen.
+| `dominio/` | Entidades y reglas del negocio |
+| `puertos/` | Contratos abstractos de repositorios |
+| `aplicacion/` | Servicios, coordinación y permisos |
+| `adaptadores/persistencia/` | Repositorios en memoria |
+| `adaptadores/gui/` | Presentación PySide6 y navegación por perfiles |
+| `main.py` | Composición e inyección de dependencias |
+| `tests/` | Pruebas funcionales y de infraestructura |
+| `docs/` | Requisitos, metodología y evidencias |
+| `SIGEA.spec`, `requirements-build.txt` | Compilación reproducible para Windows |
+| `dist/SIGEA.exe` | Ejecutable generado |
 
 ## Comprobaciones
 
-Usa una terminal nueva de VS Code con `.venv` activo. Si no está activo, sustituye `python` por la ruta relativa al intérprete indicado en el paso anterior.
-
-```text
-python -m ruff check .
-python -m ruff format --check .
-python -m pytest
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe -m ruff format --check .
 ```
 
-Las mismas comprobaciones se ejecutan con Python 3.12 al subir a `main` y al abrir o actualizar una Pull Request hacia `main`. El [registro de evidencias](docs/repositorio/07_evidencias.md) distingue resultados observados y verificaciones pendientes.
+La suite de SIGEA utiliza unittest; pytest permite ejecutar también las pruebas del repositorio. El resultado comunicado en la integración fue 63 + 12 pruebas superadas. El arranque por doble clic, alta de aeronave, consulta como Piloto y bloqueo por incidencia de Mantenimiento se comprobaron en Windows. Ruff señaló cuatro avisos de orden de imports y quince archivos susceptibles de reformateo; no se afirma que estos estén resueltos hasta verificarlo.
 
-## Cómo contribuir
+## Documentación y colaboración
 
-Actualiza `main`, crea una rama por tarea, revisa los cambios y abre una Pull Request. El equipo puede revisar de manera voluntaria; no se exige la aprobación de Manuel para integrar cambios. Consulta [CONTRIBUTING](CONTRIBUTING.md) para el procedimiento por terminal o GitHub Desktop.
+- [Requisitos funcionales](FEATURES.md) y [matriz de trazabilidad](docs/requisitos/matriz_trazabilidad.md).
+- [Arquitectura](docs/arquitectura/arquitectura_hexagonal.md), [plan de fases](PLAN.md) y [metodología](docs/metodologia/metodologia.md).
+- [Plan de pruebas](docs/pruebas/plan_pruebas.md), [evidencias de infraestructura](docs/repositorio/07_evidencias.md) y [entrega Hito 2](docs/entregas/checklist_hito2.md).
+- [Guía de contribución](CONTRIBUTING.md) e [instrucciones para agentes](AGENTS.md).
 
-- [Manual desde cero](docs/repositorio/02_manual_github_principiantes.md) y [entorno de desarrollo](docs/repositorio/03_entorno_desarrollo.md).
-- [Plan por fases](PLAN.md) y [metodología de trabajo](docs/metodologia/metodologia.md).
-- [Registro de los 16 requisitos](FEATURES.md), [matriz de trazabilidad](docs/requisitos/matriz_trazabilidad.md) y [plan de pruebas](docs/pruebas/plan_pruebas.md). Todos los RF están pendientes de implementación y de prueba.
-- [Guía de Codex](AGENTS.md) y [material para el Hito 2](docs/entregas/checklist_hito2.md).
+El Hito 1 (requisitos y modelado) obtuvo 18,25/20. El Hito 2 (metodología e implementación) tiene prevista su entrega el 13 de diciembre de 2026. El equipo ALPHA está formado por Manuel (infraestructura y desarrollo), Marcos (diseño técnico e implementación), Pablo y Miguel Ángel (documentación, informes y desarrollo).
 
-Por ahora no se ha elegido framework gráfico. El almacenamiento en memoria es una propuesta para una futura iteración. El diagrama de casos de uso validado se mantiene en su fuente autorizada; no se ha reemplazado.
+Conserva el historial, trabaja en ramas y revisa las Pull Requests antes de integrar en `main`. No incorpores nuevos requisitos, estados, autenticación ni persistencia permanente sin aprobación del cliente.
