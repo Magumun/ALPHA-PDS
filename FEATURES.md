@@ -1,12 +1,22 @@
 # Registro de requisitos funcionales
 
-Fuente: alcance confirmado para ALPHA-PDS, a partir de los requisitos y el diagrama de casos de uso validados en Hito 1. Los nombres, los identificadores y las prioridades se mantienen sin cambios. Los módulos son propuestas, no archivos implementados.
+Fuente: alcance confirmado para ALPHA-PDS, a partir de los requisitos y el diagrama de casos de uso validados en Hito 1. Los nombres, los identificadores y las prioridades se mantienen sin cambios. Los módulos corresponden a la implementación de SIGEA. Estado general: RF-01 a RF-16 implementados; Codex informó 63 pruebas funcionales y 12 de infraestructura superadas en la integración. La trazabilidad individual de cada caso de prueba debe revisarse antes de marcarlo Verificado.
 
 **Estados:** Pendiente → En desarrollo → En revisión → Implementado → Verificado. «Implementado» indica que el cambio existe e integra las capas que correspondan; «Verificado» exige una prueba funcional ejecutada y una evidencia vinculada. La prueba de infraestructura no cambia el estado de ningún RF. Las dependencias y los casos previstos orientan el desarrollo, no sustituyen los criterios validados.
 
 - [Reglas funcionales vinculantes](docs/requisitos/reglas_funcionales.md)
 - [Matriz de trazabilidad](docs/requisitos/matriz_trazabilidad.md)
 - [Plan de pruebas](docs/pruebas/plan_pruebas.md)
+
+## Bloques funcionales
+
+| Bloque | Requisitos |
+| --- | --- |
+| Aeronaves | RF-01, RF-02 |
+| Pilotos | RF-03, RF-04 |
+| Misiones | RF-05, RF-06, RF-07, RF-08, RF-15, RF-16 |
+| Incidencias | RF-09, RF-10, RF-11, RF-14 |
+| Consultas | RF-12, RF-13 |
 
 ## RF-01
 
@@ -17,10 +27,10 @@ Fuente: alcance confirmado para ALPHA-PDS, a partir de los requisitos y el diagr
 Incorporar una aeronave al registro del escuadrón con su matrícula, modelo y estado.
 
 - **Dependencias:** Ninguna funcional previa confirmada.
-- **Módulos previstos:** `dominio/aeronave.py`, `aplicacion/aeronaves.py`.
-- **Implementación:** Pendiente.
-- **Pruebas:** Pendiente. CP-01: registrar una aeronave con estado admitido y rechazar un estado ajeno al catálogo.
-- **Evidencia funcional:** No disponible.
+- **Módulos:** `dominio/aeronave.py`, `aplicacion/servicio_aeronaves.py`.
+- **Implementación:** Implementado (integración fcd516d).
+- **Caso de aceptación:** CP-01: registrar una aeronave con estado admitido y rechazar un estado ajeno al catálogo.
+- **Evidencia funcional:** Suite de SIGEA superada según Codex; archivo de pruebas asociado: `tests/test_servicios_registros.py`. No se acredita aquí cada CP por separado. Alta de aeronave comprobada manualmente en la copia aislada del ejecutable.
 
 **Criterios de aceptación**
 
@@ -35,15 +45,15 @@ Incorporar una aeronave al registro del escuadrón con su matrícula, modelo y e
 Retirar una aeronave del registro operativo para que no se seleccione en misiones nuevas.
 
 - **Dependencias:** RF-01 para disponer de una aeronave registrada.
-- **Módulos previstos:** `dominio/aeronave.py`, `aplicacion/aeronaves.py`.
-- **Implementación:** Pendiente.
-- **Pruebas:** Pendiente. CP-02: retirar una aeronave y comprobar que no se admite en una misión nueva.
-- **Evidencia funcional:** No disponible.
+- **Módulos:** `dominio/aeronave.py`, `aplicacion/servicio_aeronaves.py`.
+- **Implementación:** Implementado (integración fcd516d).
+- **Caso de aceptación:** CP-02: retirar una aeronave y comprobar que no se admite en una misión nueva.
+- **Evidencia funcional:** Suite de SIGEA superada según Codex; archivo de pruebas asociado: `tests/test_servicios_registros.py`. No se acredita aquí cada CP por separado.
 
 **Criterios de aceptación**
 
 - La aeronave retirada no puede seleccionarse en nuevas misiones.
-- El tratamiento del historial y la forma de retirada (lógica o física) quedan pendientes de concretar.
+- La retirada impide nuevas asignaciones; las referencias ya existentes se conservan.
 
 ## RF-03
 
@@ -54,10 +64,10 @@ Retirar una aeronave del registro operativo para que no se seleccione en misione
 Incorporar un piloto al registro con nombre, rango e ID, tratado como dato sensible.
 
 - **Dependencias:** Ninguna funcional previa confirmada.
-- **Módulos previstos:** `dominio/piloto.py`, `aplicacion/pilotos.py`.
-- **Implementación:** Pendiente.
-- **Pruebas:** Pendiente. CP-03: registrar pilotos ficticios como Alumno e Instructor y verificar los atributos previstos.
-- **Evidencia funcional:** No disponible.
+- **Módulos:** `dominio/piloto.py`, `aplicacion/servicio_pilotos.py`.
+- **Implementación:** Implementado (integración fcd516d).
+- **Caso de aceptación:** CP-03: registrar pilotos ficticios como Alumno e Instructor y verificar los atributos previstos.
+- **Evidencia funcional:** Suite de SIGEA superada según Codex; archivo de pruebas asociado: `tests/test_servicios_registros.py`. No se acredita aquí cada CP por separado.
 
 **Criterios de aceptación**
 
@@ -73,15 +83,15 @@ Incorporar un piloto al registro con nombre, rango e ID, tratado como dato sensi
 Retirar un piloto del registro operativo para que no vuelva a seleccionarse en misiones nuevas.
 
 - **Dependencias:** RF-03 para disponer de un piloto registrado.
-- **Módulos previstos:** `dominio/piloto.py`, `aplicacion/pilotos.py`.
-- **Implementación:** Pendiente.
-- **Pruebas:** Pendiente. CP-04: retirar un piloto y comprobar que una misión nueva no permite seleccionarlo.
-- **Evidencia funcional:** No disponible.
+- **Módulos:** `dominio/piloto.py`, `aplicacion/servicio_pilotos.py`.
+- **Implementación:** Implementado (integración fcd516d).
+- **Caso de aceptación:** CP-04: retirar un piloto y comprobar que una misión nueva no permite seleccionarlo.
+- **Evidencia funcional:** Suite de SIGEA superada según Codex; archivo de pruebas asociado: `tests/test_servicios_registros.py`. No se acredita aquí cada CP por separado.
 
 **Criterios de aceptación**
 
 - Un alumno o instructor retirado no se puede seleccionar en una misión nueva.
-- El tratamiento del historial y la forma de retirada quedan pendientes de concretar.
+- La retirada impide nuevas asignaciones; las referencias ya existentes se conservan.
 
 ## RF-05
 
@@ -92,10 +102,10 @@ Retirar un piloto del registro operativo para que no vuelva a seleccionarse en m
 Crear una misión de entrenamiento autónomo o supervisado con las asignaciones de la modalidad elegida.
 
 - **Dependencias:** RF-01, RF-03, RF-07 y la modalidad RF-15 o RF-16; RF-08 cuando se requiera instructor.
-- **Módulos previstos:** `dominio/mision.py`, `aplicacion/misiones.py`.
-- **Implementación:** Pendiente.
-- **Pruebas:** Pendiente. CP-05: crear una misión válida de cada modalidad y rechazar una supervisada sin instructor.
-- **Evidencia funcional:** No disponible.
+- **Módulos:** `dominio/mision.py`, `aplicacion/servicio_misiones.py`.
+- **Implementación:** Implementado (integración fcd516d).
+- **Caso de aceptación:** CP-05: crear una misión válida de cada modalidad y rechazar una supervisada sin instructor.
+- **Evidencia funcional:** Suite de SIGEA superada según Codex; archivo de pruebas asociado: `tests/test_servicio_misiones.py`. No se acredita aquí cada CP por separado.
 
 **Criterios de aceptación**
 
@@ -112,10 +122,10 @@ Crear una misión de entrenamiento autónomo o supervisado con las asignaciones 
 Modificar exclusivamente las asignaciones de una misión sin cambiar su modalidad.
 
 - **Dependencias:** RF-05, RF-07 y, para la supervisada, RF-08.
-- **Módulos previstos:** `dominio/mision.py`, `aplicacion/misiones.py`.
-- **Implementación:** Pendiente.
-- **Pruebas:** Pendiente. CP-06: probar un cambio válido y otro con aeronave no disponible, verificando que el segundo no altera la misión.
-- **Evidencia funcional:** No disponible.
+- **Módulos:** `dominio/mision.py`, `aplicacion/servicio_misiones.py`.
+- **Implementación:** Implementado (integración fcd516d).
+- **Caso de aceptación:** CP-06: probar un cambio válido y otro con aeronave no disponible, verificando que el segundo no altera la misión.
+- **Evidencia funcional:** Suite de SIGEA superada según Codex; archivo de pruebas asociado: `tests/test_servicio_misiones.py`. No se acredita aquí cada CP por separado.
 
 **Criterios de aceptación**
 
@@ -132,10 +142,10 @@ Modificar exclusivamente las asignaciones de una misión sin cambiar su modalida
 Asignar un alumno y una aeronave en las dos modalidades previstas, sin definir un flujo independiente.
 
 - **Dependencias:** RF-01 y RF-03; forma parte de RF-05 y se conserva la regla correspondiente al editar asignaciones en RF-06.
-- **Módulos previstos:** `dominio/mision.py`, `aplicacion/misiones.py`.
-- **Implementación:** Pendiente.
-- **Pruebas:** Pendiente. CP-07: validar una asignación y rechazar un alumno retirado y cada condición de aeronave no seleccionable.
-- **Evidencia funcional:** No disponible.
+- **Módulos:** `dominio/mision.py`, `aplicacion/servicio_misiones.py`.
+- **Implementación:** Implementado (integración fcd516d).
+- **Caso de aceptación:** CP-07: validar una asignación y rechazar un alumno retirado y cada condición de aeronave no seleccionable.
+- **Evidencia funcional:** Suite de SIGEA superada según Codex; archivo de pruebas asociado: `tests/test_servicio_misiones.py`. No se acredita aquí cada CP por separado.
 
 **Criterios de aceptación**
 
@@ -151,10 +161,10 @@ Asignar un alumno y una aeronave en las dos modalidades previstas, sin definir u
 Asignar el instructor obligatorio al entrenamiento supervisado; el autónomo no incluye instructor.
 
 - **Dependencias:** RF-03 y RF-16 como parte de RF-05; RF-06 para el cambio de asignación.
-- **Módulos previstos:** `dominio/mision.py`, `aplicacion/misiones.py`.
-- **Implementación:** Pendiente.
-- **Pruebas:** Pendiente. CP-08: probar instructor válido, ausencia de instructor e instructor retirado en la modalidad supervisada.
-- **Evidencia funcional:** No disponible.
+- **Módulos:** `dominio/mision.py`, `aplicacion/servicio_misiones.py`.
+- **Implementación:** Implementado (integración fcd516d).
+- **Caso de aceptación:** CP-08: probar instructor válido, ausencia de instructor e instructor retirado en la modalidad supervisada.
+- **Evidencia funcional:** Suite de SIGEA superada según Codex; archivo de pruebas asociado: `tests/test_servicio_misiones.py`. No se acredita aquí cada CP por separado.
 
 **Criterios de aceptación**
 
@@ -170,10 +180,10 @@ Asignar el instructor obligatorio al entrenamiento supervisado; el autónomo no 
 Registrar una incidencia operativa referida a una aeronave.
 
 - **Dependencias:** RF-01 para disponer de la aeronave referenciada.
-- **Módulos previstos:** `dominio/incidencia.py`, `aplicacion/incidencias.py`.
-- **Implementación:** Pendiente.
-- **Pruebas:** Pendiente. CP-09: introducir una incidencia abierta bloqueante y comprobar la no disponibilidad de la aeronave referenciada.
-- **Evidencia funcional:** No disponible.
+- **Módulos:** `dominio/incidencia.py`, `aplicacion/servicio_incidencias.py`.
+- **Implementación:** Implementado (integración fcd516d).
+- **Caso de aceptación:** CP-09: introducir una incidencia abierta bloqueante y comprobar la no disponibilidad de la aeronave referenciada.
+- **Evidencia funcional:** Suite de SIGEA superada según Codex; archivo de pruebas asociado: `tests/test_servicio_incidencias.py`. No se acredita aquí cada CP por separado. Bloqueo por incidencia de Mantenimiento comprobado manualmente en la copia aislada del ejecutable.
 
 **Criterios de aceptación**
 
@@ -190,16 +200,16 @@ Registrar una incidencia operativa referida a una aeronave.
 Modificar una incidencia operativa manteniendo las reglas de estado y bloqueo confirmadas.
 
 - **Dependencias:** RF-09; la recuperación de disponibilidad se tramita por RF-14.
-- **Módulos previstos:** `dominio/incidencia.py`, `aplicacion/incidencias.py`.
-- **Implementación:** Pendiente.
-- **Pruebas:** Pendiente. CP-10: cerrar una incidencia bloqueante y comprobar que la aeronave no pasa automáticamente a Disponible.
-- **Evidencia funcional:** No disponible.
+- **Módulos:** `dominio/incidencia.py`, `aplicacion/servicio_incidencias.py`.
+- **Implementación:** Implementado (integración fcd516d).
+- **Caso de aceptación:** CP-10: cerrar una incidencia bloqueante y comprobar que la aeronave no pasa automáticamente a Disponible.
+- **Evidencia funcional:** Suite de SIGEA superada según Codex; archivo de pruebas asociado: `tests/test_servicio_incidencias.py`. No se acredita aquí cada CP por separado.
 
 **Criterios de aceptación**
 
 - Una incidencia abierta y bloqueante mantiene la aeronave No disponible.
 - Cerrar una incidencia no recupera automáticamente la disponibilidad de la aeronave.
-- Los campos editables y las transiciones no descritas quedan pendientes de concretar.
+- Se modifica el estado y, cuando está abierta, su clasificación; no se añaden transiciones fuera del alcance.
 
 ## RF-11
 
@@ -210,16 +220,16 @@ Modificar una incidencia operativa manteniendo las reglas de estado y bloqueo co
 Consultar las incidencias operativas según el alcance de cada actor.
 
 - **Dependencias:** RF-09 para disponer de incidencias.
-- **Módulos previstos:** `aplicacion/incidencias.py`.
-- **Implementación:** Pendiente.
-- **Pruebas:** Pendiente. CP-11: comprobar la consulta de Operaciones y Mantenimiento y verificar que no se ofrece consulta directa al piloto.
-- **Evidencia funcional:** No disponible.
+- **Módulos:** `aplicacion/servicio_incidencias.py`.
+- **Implementación:** Implementado (integración fcd516d).
+- **Caso de aceptación:** CP-11: comprobar la consulta de Operaciones y Mantenimiento y verificar que no se ofrece consulta directa al piloto.
+- **Evidencia funcional:** Suite de SIGEA superada según Codex; archivo de pruebas asociado: `tests/test_servicio_incidencias.py`. No se acredita aquí cada CP por separado.
 
 **Criterios de aceptación**
 
 - Operaciones y Mantenimiento pueden realizar la consulta.
 - Un piloto solo obtiene acceso a través de Operaciones y con permiso; no se añade login ni consulta directa para ese actor.
-- El alcance de filtros y el mecanismo de permiso quedan pendientes de concretar.
+- No se ofrece consulta independiente al piloto; la consulta se realiza mediante Operaciones.
 
 ## RF-12
 
@@ -230,15 +240,15 @@ Consultar las incidencias operativas según el alcance de cada actor.
 Conservar la consulta de estado con la formulación validada en Hito 1, sin definir un modelo de estados.
 
 - **Dependencias:** RF-05 para la misión que se consulta.
-- **Módulos previstos:** `aplicacion/misiones.py`.
-- **Implementación:** Pendiente.
-- **Pruebas:** Pendiente. CP-12: tras concretar la consulta, verificar la información acordada para ambos actores sin introducir estados nuevos.
-- **Evidencia funcional:** No disponible.
+- **Módulos:** `aplicacion/servicio_misiones.py`.
+- **Implementación:** Implementado (integración fcd516d).
+- **Caso de aceptación:** CP-12: verificar la información acordada para ambos actores sin introducir estados nuevos.
+- **Evidencia funcional:** Suite de SIGEA superada según Codex; archivo de pruebas asociado: `tests/test_servicio_misiones.py`. No se acredita aquí cada CP por separado.
 
 **Criterios de aceptación**
 
 - La consulta está prevista para Operaciones y Piloto, sin añadir estados, fechas, horas ni identificadores internos.
-- El significado de «estado», la información que se devuelve y cómo se selecciona la misión quedan pendientes de validación antes de programar.
+- La consulta presenta las asignaciones vigentes: modalidad, nombre y rango del alumno y del instructor cuando exista, matrícula, modelo y estado de la aeronave. No se introduce un estado propio de misión.
 
 ## RF-13
 
@@ -249,15 +259,15 @@ Conservar la consulta de estado con la formulación validada en Hito 1, sin defi
 Consultar el registro de pilotos y aeronaves con los datos que se validen para ambos actores.
 
 - **Dependencias:** RF-01 y RF-03.
-- **Módulos previstos:** `aplicacion/pilotos.py`, `aplicacion/aeronaves.py`.
-- **Implementación:** Pendiente.
-- **Pruebas:** Pendiente. CP-13: consultar ambos registros con datos ficticios y verificar los campos acordados sin publicar IDs reales.
-- **Evidencia funcional:** No disponible.
+- **Módulos:** `aplicacion/servicio_pilotos.py`, `aplicacion/servicio_aeronaves.py`.
+- **Implementación:** Implementado (integración fcd516d).
+- **Caso de aceptación:** CP-13: consultar ambos registros con datos ficticios y verificar los campos acordados sin publicar IDs reales.
+- **Evidencia funcional:** Suite de SIGEA superada según Codex; archivo de pruebas asociado: `tests/test_servicios_registros.py`. No se acredita aquí cada CP por separado. Consulta de aeronave como Piloto comprobada manualmente en la copia aislada del ejecutable.
 
 **Criterios de aceptación**
 
 - Operaciones y Piloto pueden consultar ambos registros.
-- El ID del piloto se trata como sensible; los campos que se muestran, los filtros y el tratamiento de retirados se validarán sin ampliar el alcance.
+- Mostrar matrícula, modelo y estado de aeronaves; nombre, rango y tipo de pilotos. Omitir el ID sensible de las consultas.
 
 ## RF-14
 
@@ -268,10 +278,10 @@ Consultar el registro de pilotos y aeronaves con los datos que se validen para a
 Autorizar expresamente la recuperación de disponibilidad de una aeronave cuando no queden incidencias abiertas bloqueantes.
 
 - **Dependencias:** RF-01 y comprobación de incidencias incorporadas por RF-09/RF-10.
-- **Módulos previstos:** `dominio/aeronave.py`, `aplicacion/aeronaves.py`.
-- **Implementación:** Pendiente.
-- **Pruebas:** Pendiente. CP-14: probar autorización válida y rechazar con un bloqueo abierto o mediante Operaciones.
-- **Evidencia funcional:** No disponible.
+- **Módulos:** `dominio/aeronave.py`, `aplicacion/servicio_incidencias.py`.
+- **Implementación:** Implementado (integración fcd516d).
+- **Caso de aceptación:** CP-14: probar autorización válida y rechazar con un bloqueo abierto o mediante Operaciones.
+- **Evidencia funcional:** Suite de SIGEA superada según Codex; archivo de pruebas asociado: `tests/test_servicio_incidencias.py`. No se acredita aquí cada CP por separado.
 
 **Criterios de aceptación**
 
@@ -288,10 +298,10 @@ Autorizar expresamente la recuperación de disponibilidad de una aeronave cuando
 Modalidad de misión de entrenamiento compuesta por alumno y aeronave.
 
 - **Dependencias:** RF-05 y RF-07; la prioridad es propuesta.
-- **Módulos previstos:** `dominio/mision.py`, `aplicacion/misiones.py`.
-- **Implementación:** Pendiente.
-- **Pruebas:** Pendiente. CP-15: verificar la composición y las asignaciones del entrenamiento autónomo.
-- **Evidencia funcional:** No disponible.
+- **Módulos:** `dominio/mision.py`, `aplicacion/servicio_misiones.py`.
+- **Implementación:** Implementado (integración fcd516d).
+- **Caso de aceptación:** CP-15: verificar la composición y las asignaciones del entrenamiento autónomo.
+- **Evidencia funcional:** Suite de SIGEA superada según Codex; archivo de pruebas asociado: `tests/test_servicio_misiones.py`. No se acredita aquí cada CP por separado.
 
 **Criterios de aceptación**
 
@@ -307,10 +317,10 @@ Modalidad de misión de entrenamiento compuesta por alumno y aeronave.
 Modalidad de misión de entrenamiento compuesta por alumno, aeronave e instructor obligatorio.
 
 - **Dependencias:** RF-05, RF-07 y RF-08; la prioridad es propuesta.
-- **Módulos previstos:** `dominio/mision.py`, `aplicacion/misiones.py`.
-- **Implementación:** Pendiente.
-- **Pruebas:** Pendiente. CP-16: comprobar las tres asignaciones y que no se admite una misión supervisada sin instructor.
-- **Evidencia funcional:** No disponible.
+- **Módulos:** `dominio/mision.py`, `aplicacion/servicio_misiones.py`.
+- **Implementación:** Implementado (integración fcd516d).
+- **Caso de aceptación:** CP-16: comprobar las tres asignaciones y que no se admite una misión supervisada sin instructor.
+- **Evidencia funcional:** Suite de SIGEA superada según Codex; archivo de pruebas asociado: `tests/test_servicio_misiones.py`. No se acredita aquí cada CP por separado.
 
 **Criterios de aceptación**
 
