@@ -4,7 +4,7 @@ Hito 2: **13 de diciembre de 2026**. Las fases son incrementos revisables, no es
 
 ## Fase 0. Infraestructura
 
-**Estado:** En curso hasta cerrar y registrar las comprobaciones de esta fase.
+**Estado:** Infraestructura preparada, publicada y verificada. El tablero de Projects no se ha podido comprobar por falta de acceso. Las invitaciones quedan pendientes de la confirmación de Manuel. No se ha iniciado la Fase 1.
 
 - **Objetivo y alcance:** Git local, repositorio privado, entorno compartido, estructura hexagonal sin negocio, documentación y organización técnica.
 - **Dependencias:** alcance validado en Hito 1 y acceso autorizado a la cuenta propietaria para las tareas remotas.
@@ -12,10 +12,10 @@ Hito 2: **13 de diciembre de 2026**. Las fases son incrementos revisables, no es
   - [x] Inspeccionar la carpeta de trabajo, herramientas y referencia de requisitos.
   - [x] Inicializar un repositorio local independiente en `main`.
   - [x] Verificar estructura, herramientas y documentación.
-  - [ ] Subir a GitHub y comprobar la visibilidad y la ejecución de GitHub Actions.
+  - [x] Subir a GitHub y comprobar la visibilidad privada y la ejecución de GitHub Actions.
   - [x] Verificar las 12 etiquetas, el hito y las 16 Issues.
   - [ ] Comprobar si existe un tablero Kanban técnico equivalente y preparar el tablero si el acceso lo permite.
-  - [ ] Registrar evidencias y dependencias manuales sin avanzar a la Fase 1.
+  - [x] Registrar evidencias y dependencias manuales sin avanzar a la Fase 1.
 - **Criterios de aceptación:** infraestructura reproducible, comprobaciones reales, trazabilidad de los 16 RF y ausencia de implementación funcional. Las invitaciones solo se gestionan tras obtener los usuarios exactos y la confirmación de Manuel.
 - **Comprobaciones y evidencias:** revisión de Git y enlaces, Ruff, Pytest, YAML, URL privada, ejecución de CI y registro de evidencias.
 

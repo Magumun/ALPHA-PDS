@@ -14,3 +14,5 @@ Se han fijado las acciones al commit correspondiente a la referencia oficial v6 
 Abre la pestaña **Actions** de GitHub o **Checks** en la PR. Entra en la ejecución y localiza el paso que falla. Repite el mismo comando en `.venv`, corrige la causa y sube la rama. No omitas los fallos ni los conviertas artificialmente en éxitos. La comprobación de infraestructura no da por verificado ningún RF.
 
 El [registro de evidencias](07_evidencias.md) enlaza las ejecuciones observadas y distingue el estado remoto de las verificaciones locales.
+
+La [primera ejecución real](https://github.com/Magumun/ALPHA-PDS/actions/runs/48997640988) se completó correctamente tras la subida inicial a `main`. El disparador de Pull Request está configurado; no se ha creado una PR de prueba solo para simular una contribución.

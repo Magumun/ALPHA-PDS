@@ -32,3 +32,7 @@ Antes de crear una Issue, busca el identificador entre las abiertas y cerradas, 
 ## Tablero
 
 Las columnas y sus transiciones se definen en la [metodología](metodologia.md). Si ya existe un tablero equivalente, reutilízalo. Si no existe y GitHub Projects está disponible, utiliza un único tablero privado vinculado al repositorio, añade las Issues técnicas y mantenlas en Pendiente hasta que empiece su trabajo autorizado.
+
+**Estado de la configuración:** GitHub muestra Projects habilitado en el repositorio. La sesión de GitHub CLI no tiene el permiso de lectura de Projects y no se pudo completar la comprobación desde el navegador. No se ha creado un tablero sin verificar si ya existe uno equivalente.
+
+Desde una sesión autorizada, abre [Projects del repositorio](https://github.com/Magumun/ALPHA-PDS/projects). Si ya hay un tablero técnico equivalente, úsalo. En caso contrario, crea un proyecto privado en vista **Board**, vincúlalo a ALPHA-PDS y configura el campo de estado con las cuatro columnas acordadas. Añade las Issues existentes del hito, sin recrearlas ni asignarlas automáticamente.
