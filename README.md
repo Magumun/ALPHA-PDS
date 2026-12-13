@@ -65,7 +65,7 @@ flowchart LR
 .\.venv\Scripts\python.exe -m ruff format --check .
 ```
 
-La suite de SIGEA utiliza unittest; pytest permite ejecutar también las pruebas del repositorio. El resultado comunicado en la integración fue 63 + 12 pruebas superadas. El arranque por doble clic, alta de aeronave, consulta como Piloto y bloqueo por incidencia de Mantenimiento se comprobaron en Windows. Ruff señaló cuatro avisos de orden de imports y quince archivos susceptibles de reformateo; no se afirma que estos estén resueltos hasta verificarlo.
+La suite de SIGEA utiliza unittest; pytest ejecuta también las pruebas de infraestructura. La [última ejecución de la PR](https://github.com/Magumun/ALPHA-PDS/actions/runs/49116723440) y la [ejecución en el commit integrado en `main`](https://github.com/Magumun/ALPHA-PDS/actions/runs/49116834563) superaron Ruff, la comprobación de formato y Pytest. Las comprobaciones previas del ejecutable en Windows se describen en el [plan de pruebas](docs/pruebas/plan_pruebas.md); no acreditan su ejecución en un equipo sin Python.
 
 ## Documentación y colaboración
 

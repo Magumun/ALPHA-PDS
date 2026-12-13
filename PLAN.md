@@ -4,7 +4,7 @@ Hito 2: **13 de diciembre de 2026**. El desarrollo se realizó en fases incremen
 
 | Fase | Alcance | Estado y evidencia |
 | --- | --- | --- |
-| 0 | Infraestructura, entorno virtual y AGENTS.md | Preparada por el equipo; repositorio privado y acceso de escritura confirmados. 12 pruebas de infraestructura superadas según Codex en la integración. |
+| 0 | Infraestructura, entorno virtual y AGENTS.md | Preparada por el equipo. La configuración inicial fue privada; el repositorio figura como público el 13/12/2026. 12 pruebas de infraestructura superadas según Codex en la integración. |
 | 1 | Entidades y reglas del dominio | Implementada; 24/24 pruebas de dominio. |
 | 2 | Contratos de repositorio ABC | Implementada; 24 pruebas de dominio y 4 comprobaciones puntuales de contratos. |
 | 3 | Adaptadores de persistencia en memoria | Implementada; 34/34 pruebas acumuladas. |
@@ -18,9 +18,10 @@ Los recuentos son acumulados, no sumables. La fase 0 de infraestructura tuvo su 
 
 - [x] Incorporar código, pruebas, recursos y archivos de compilación en `integracion-sigea` (commit fcd516d).
 - [x] Ejecutar las 63 pruebas de SIGEA y 12 de infraestructura según el informe de integración.
-- [ ] Resolver los avisos de Ruff sin alterar comportamiento y comprobar CI.
-- [ ] Revisar la rama y fusionar mediante Pull Request.
+- [x] Comprobar Ruff, formato y Pytest en [CI de `main`](https://github.com/Magumun/ALPHA-PDS/actions/runs/49116834563).
+- [x] Confirmar que la [PR #17](https://github.com/Magumun/ALPHA-PDS/pull/17) se fusionó en `main` y que su última ejecución de CI fue satisfactoria.
 - [ ] Completar la trazabilidad individual RF/CP/evidencia y revisar el material académico.
+- [ ] Confirmar la visibilidad exigida para la entrega. El enlace se ha podido abrir sin iniciar sesión; comprobar de nuevo el acceso si cambia la configuración.
 - [ ] Verificar en un Windows sin Python instalado cuando haya equipo disponible. No se dispone actualmente; no se declara superada esta comprobación.
 
 ## Cierre académico
