@@ -8,6 +8,6 @@
 | Almacenamiento en memoria | Propuesta para la Fase 2 | Facilita la primera iteración y las pruebas sin desplegar una base de datos. No define una solución de persistencia definitiva. |
 | Framework gráfico | No elegido | Separar los servicios de la interfaz permite decidirlo cuando se conozcan las necesidades reales del adaptador. |
 | Raíz de composición | Pendiente | Tendrá sentido cuando haya dependencias reales que conectar; no se añade un punto de entrada provisional. |
-| Repositorio privado, ramas y PR | Flujo acordado para esta fase | Permite colaborar sin publicar material académico y deja un registro revisable sin imponer revisores obligatorios. |
+| Ramas y Pull Requests | Flujo de colaboración acordado | Deja un registro revisable sin imponer revisores obligatorios. El repositorio se creó como privado; la revisión del 13/12/2026 constató que GitHub lo muestra como público. |
 
 Las decisiones que afecten a arquitectura o alcance necesitan acuerdo del equipo. Las ambigüedades funcionales se contrastan con Marcos antes de implementar. Los criterios de partida están en el [registro de requisitos](../../FEATURES.md), no en prototipos ni en ejemplos de esta documentación.

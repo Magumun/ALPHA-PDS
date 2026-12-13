@@ -1,5 +1,7 @@
 # Configuración del repositorio: aportación de Manuel
 
+Este informe recoge la configuración inicial del 12/12/2026, no el estado final de SIGEA. Para la revisión posterior a su integración, consulta la [lista de entrega](../entregas/checklist_hito2.md).
+
 ## Objetivo y situación inicial
 
 La aportación de Manuel en esta fase consiste en preparar el espacio técnico en el que colaborarán los cuatro integrantes: control de versiones, herramientas de desarrollo, comprobaciones y documentación. La carpeta local no tenía historial de ALPHA-PDS. Git detectaba un repositorio superior ajeno; por ello se inicializó aquí un repositorio independiente, sin incorporar su historial ni modificar sus cambios. Un registro local preexistente se conserva y no se versiona.

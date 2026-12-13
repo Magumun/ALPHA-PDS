@@ -38,4 +38,10 @@ Los recuentos de fases son acumulados; en la fase de puertos se incluyen cuatro 
 .\.venv\Scripts\python.exe -m ruff format --check .
 ```
 
-En integración se comunicaron 4 avisos de Ruff de orden de imports y 15 archivos susceptibles de reformateo. No declarar CI satisfactoria hasta observar la ejecución. Registrar cada comprobación con RF, commit, entorno, resultado y evidencia; no marcar Verificado por una mera implementación.
+## Revisión de entrega: 13/12/2026
+
+En Windows con Python 3.13.15 en el entorno virtual y sobre el código del commit `8af38e6`, Codex volvió a ejecutar las comprobaciones: unittest superó las 63 pruebas de SIGEA, Pytest superó las 75 pruebas totales y Ruff no detectó errores ni cambios de formato pendientes. La [CI de `main`](https://github.com/Magumun/ALPHA-PDS/actions/runs/49116834563), configurada con Python 3.12, también pasó.
+
+Una prueba de arranque desde el código con PySide6 en modo sin pantalla comprobó la bienvenida, las pantallas disponibles para cada perfil y el regreso al selector. No verificó la presentación visual ni el ejecutable en un Windows sin Python.
+
+El resultado de las suites no acredita por sí solo todos los criterios de aceptación ni sustituye una comprobación independiente por el equipo. Registrar cada comprobación con RF, commit, entorno, resultado y evidencia; no marcar Verificado por una mera implementación.
