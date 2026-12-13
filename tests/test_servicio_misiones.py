@@ -31,9 +31,7 @@ class TestServicioMisiones(unittest.TestCase):
 
     def test_crea_ambas_modalidades_con_referencias_registradas(self):
         autonoma = self.servicio.crear_autonoma(Actor.OPERACIONES, "A-01", "PDS-01")
-        supervisada = self.servicio.crear_supervisada(
-            Actor.OPERACIONES, "A-01", "PDS-01", "I-01"
-        )
+        supervisada = self.servicio.crear_supervisada(Actor.OPERACIONES, "A-01", "PDS-01", "I-01")
         self.assertIsInstance(autonoma, EntrenamientoAutonomo)
         self.assertIs(autonoma.alumno, self.alumno)
         self.assertIs(autonoma.aeronave, self.aeronave)
@@ -49,7 +47,9 @@ class TestServicioMisiones(unittest.TestCase):
             ("I-01", "PDS-01", "I-01", TypeError),
             ("A-01", "PDS-01", "A-01", TypeError),
         ):
-            with self.subTest(id_alumno=id_alumno, matricula=matricula, id_instructor=id_instructor):
+            with self.subTest(
+                id_alumno=id_alumno, matricula=matricula, id_instructor=id_instructor
+            ):
                 with self.assertRaises(error):
                     self.servicio.crear_supervisada(
                         Actor.OPERACIONES, id_alumno, matricula, id_instructor

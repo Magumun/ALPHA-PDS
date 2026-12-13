@@ -19,9 +19,7 @@ class ServicioMisiones:
         self._pilotos = pilotos
         self._aeronaves = aeronaves
 
-    def crear_autonoma(
-        self, actor: Actor, id_alumno: str, matricula: str
-    ) -> EntrenamientoAutonomo:
+    def crear_autonoma(self, actor: Actor, id_alumno: str, matricula: str) -> EntrenamientoAutonomo:
         exigir_permiso(actor, Actor.OPERACIONES)
         mision = EntrenamientoAutonomo(
             self._buscar_alumno(id_alumno), self._buscar_aeronave(matricula)

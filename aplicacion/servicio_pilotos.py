@@ -28,9 +28,7 @@ class ServicioPilotos:
     def opciones_para_operaciones(self, actor: Actor) -> list[tuple[str, dict[str, str]]]:
         """Entrega la clave de selección y los datos que la interfaz puede mostrar."""
         exigir_permiso(actor, Actor.OPERACIONES)
-        return [
-            (piloto.id, self._datos_visibles(piloto)) for piloto in self._pilotos.listar()
-        ]
+        return [(piloto.id, self._datos_visibles(piloto)) for piloto in self._pilotos.listar()]
 
     @staticmethod
     def _datos_visibles(piloto: Piloto) -> dict[str, str]:

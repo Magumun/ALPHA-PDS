@@ -44,9 +44,7 @@ class Incidencia:
     ) -> None:
         if not isinstance(estado, EstadoIncidencia):
             raise TypeError("El estado debe ser un EstadoIncidencia.")
-        if clasificacion is not None and not isinstance(
-            clasificacion, ClasificacionIncidencia
-        ):
+        if clasificacion is not None and not isinstance(clasificacion, ClasificacionIncidencia):
             raise TypeError("La clasificación debe ser una ClasificacionIncidencia.")
         if estado is EstadoIncidencia.ABIERTA and clasificacion is None:
             raise ValueError("Una incidencia abierta requiere una clasificación.")

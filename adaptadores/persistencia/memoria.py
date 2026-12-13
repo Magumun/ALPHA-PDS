@@ -66,8 +66,4 @@ class RepositorioIncidenciasEnMemoria(RepositorioIncidencias):
         return self._incidencias.copy()
 
     def listar_por_aeronave(self, aeronave: Aeronave) -> list[Incidencia]:
-        return [
-            incidencia
-            for incidencia in self._incidencias
-            if incidencia.aeronave is aeronave
-        ]
+        return [incidencia for incidencia in self._incidencias if incidencia.aeronave is aeronave]

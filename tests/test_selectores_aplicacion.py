@@ -38,15 +38,11 @@ class TestSelectoresAplicacion(unittest.TestCase):
                 servicio.opciones_para_operaciones(actor)
 
     def test_opciones_de_misiones_conservan_la_referencia_y_los_permisos_de_rf12(self):
-        servicio = ServicioMisiones(
-            RepositorioMisionesEnMemoria(), self.pilotos, self.aeronaves
-        )
-        mision = servicio.crear_supervisada(
-            Actor.OPERACIONES, "A-SENSIBLE", "PDS-01", "I-SENSIBLE"
-        )
+        servicio = ServicioMisiones(RepositorioMisionesEnMemoria(), self.pilotos, self.aeronaves)
+        mision = servicio.crear_supervisada(Actor.OPERACIONES, "A-SENSIBLE", "PDS-01", "I-SENSIBLE")
         for actor in (Actor.OPERACIONES, Actor.PILOTO):
             with self.subTest(actor=actor):
-                (referencia, datos), = servicio.opciones(actor)
+                ((referencia, datos),) = servicio.opciones(actor)
                 self.assertIs(referencia, mision)
                 self.assertEqual(datos, servicio.consultar(actor, mision))
                 self.assertNotIn("A-SENSIBLE", datos.values())

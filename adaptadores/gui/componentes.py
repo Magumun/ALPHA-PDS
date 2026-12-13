@@ -4,13 +4,26 @@ from html import escape
 from PySide6.QtCore import QPointF, QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import (
-    QAbstractItemView, QBoxLayout, QComboBox, QDialog, QFrame, QHBoxLayout, QLabel,
-    QLineEdit, QPushButton, QStackedWidget, QStyle, QStyledItemDelegate,
-    QStyleOptionViewItem, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
+    QAbstractItemView,
+    QBoxLayout,
+    QComboBox,
+    QDialog,
+    QFrame,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QPushButton,
+    QStackedWidget,
+    QStyle,
+    QStyledItemDelegate,
+    QStyleOptionViewItem,
+    QTableWidget,
+    QTableWidgetItem,
+    QVBoxLayout,
+    QWidget,
 )
 
 from .iconos import icono
-
 
 _ESTADOS = {
     "Disponible": ("#e3f6ed", "#176449"),
@@ -41,9 +54,7 @@ def boton(texto: str, estilo: str = "secundario", simbolo: str | None = None) ->
 
 
 class Selector(QComboBox):
-    def __init__(
-        self, opciones: list[tuple[str, str | None]], inicial: str | None = None
-    ) -> None:
+    def __init__(self, opciones: list[tuple[str, str | None]], inicial: str | None = None) -> None:
         super().__init__()
         self.setPlaceholderText("Seleccionar…")
         self.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -69,8 +80,13 @@ class Selector(QComboBox):
         pintor = QPainter(self)
         pintor.setRenderHint(QPainter.RenderHint.Antialiasing)
         pintor.setPen(
-            QPen(QColor("#405976"), 1.5, Qt.PenStyle.SolidLine,
-                 Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin)
+            QPen(
+                QColor("#405976"),
+                1.5,
+                Qt.PenStyle.SolidLine,
+                Qt.PenCapStyle.RoundCap,
+                Qt.PenJoinStyle.RoundJoin,
+            )
         )
         x, y = self.width() - 15, self.height() / 2
         flecha = QPainterPath(QPointF(x - 4, y - 2))
@@ -81,9 +97,7 @@ class Selector(QComboBox):
 
 
 class Formulario(QDialog):
-    def __init__(
-        self, padre: QWidget, titulo: str, simbolo: str, detalle: str = ""
-    ) -> None:
+    def __init__(self, padre: QWidget, titulo: str, simbolo: str, detalle: str = "") -> None:
         super().__init__(padre)
         self.setWindowTitle(titulo)
         self.setWindowModality(Qt.WindowModality.WindowModal)
@@ -191,7 +205,9 @@ class _EstadoEnTabla(QStyledItemDelegate):
         estilo = QStyleOptionViewItem(opcion)
         self.initStyleOption(estilo, indice)
         estilo.text = ""
-        estilo.widget.style().drawControl(QStyle.ControlElement.CE_ItemViewItem, estilo, pintor, estilo.widget)
+        estilo.widget.style().drawControl(
+            QStyle.ControlElement.CE_ItemViewItem, estilo, pintor, estilo.widget
+        )
         fondo, tinta = _ESTADOS[texto]
         pintor.save()
         pintor.setRenderHint(QPainter.RenderHint.Antialiasing)
@@ -210,7 +226,11 @@ class _EstadoEnTabla(QStyledItemDelegate):
 
 class Pagina(QWidget):
     def __init__(
-        self, nombre: str, columnas: tuple[str, ...], simbolo: str, vacio: str,
+        self,
+        nombre: str,
+        columnas: tuple[str, ...],
+        simbolo: str,
+        vacio: str,
         estados: tuple[int, ...] = (),
     ) -> None:
         super().__init__()
@@ -245,7 +265,9 @@ class Pagina(QWidget):
         self.tabla.verticalHeader().hide()
         self.tabla.verticalHeader().setDefaultSectionSize(54)
         cabecera_tabla = self.tabla.horizontalHeader()
-        cabecera_tabla.setDefaultAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+        cabecera_tabla.setDefaultAlignment(
+            Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter
+        )
         cabecera_tabla.setMinimumSectionSize(106)
         cabecera_tabla.setSectionResizeMode(cabecera_tabla.ResizeMode.Stretch)
         delegado = _EstadoEnTabla(self.tabla)
@@ -274,11 +296,17 @@ class Pagina(QWidget):
         self.tabla.itemSelectionChanged.connect(self._actualizar_botones)
 
     def accion(
-        self, texto: str, simbolo: str, ejecutar: Callable, *,
-        seleccion: bool = False, primaria: bool = False,
+        self,
+        texto: str,
+        simbolo: str,
+        ejecutar: Callable,
+        *,
+        seleccion: bool = False,
+        primaria: bool = False,
     ) -> None:
         control = boton(texto, "primario" if primaria else "secundario", simbolo)
         if seleccion:
+
             def actuar() -> None:
                 filas = self.tabla.selectionModel().selectedRows()
                 if filas:
@@ -312,7 +340,8 @@ class Pagina(QWidget):
 
     def resizeEvent(self, evento) -> None:
         direccion = (
-            QBoxLayout.Direction.TopToBottom if self.width() < 650
+            QBoxLayout.Direction.TopToBottom
+            if self.width() < 650
             else QBoxLayout.Direction.LeftToRight
         )
         self._cabecera.setDirection(direccion)

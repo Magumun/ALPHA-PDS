@@ -25,24 +25,18 @@ class TestRepositorioAeronavesEnMemoria(unittest.TestCase):
         self.repositorio.guardar(self.aeronave)
         self.repositorio.guardar(otra_aeronave)
 
-        self.assertIs(
-            self.repositorio.buscar_por_matricula(self.aeronave.matricula), self.aeronave
-        )
+        self.assertIs(self.repositorio.buscar_por_matricula(self.aeronave.matricula), self.aeronave)
         self.assertTrue(self.repositorio.eliminar(self.aeronave.matricula))
         self.assertFalse(self.repositorio.eliminar(self.aeronave.matricula))
         self.assertIsNone(self.repositorio.buscar_por_matricula(self.aeronave.matricula))
         self.assertEqual(self.repositorio.listar(), [otra_aeronave])
 
     def test_guardar_la_misma_matricula_actualiza_la_entrada(self):
-        actualizada = Aeronave(
-            self.aeronave.matricula, "Modelo", EstadoAeronave.EN_MANTENIMIENTO
-        )
+        actualizada = Aeronave(self.aeronave.matricula, "Modelo", EstadoAeronave.EN_MANTENIMIENTO)
         self.repositorio.guardar(self.aeronave)
         self.repositorio.guardar(actualizada)
 
-        self.assertIs(
-            self.repositorio.buscar_por_matricula(actualizada.matricula), actualizada
-        )
+        self.assertIs(self.repositorio.buscar_por_matricula(actualizada.matricula), actualizada)
         self.assertEqual(self.repositorio.listar(), [actualizada])
 
 
@@ -92,7 +86,7 @@ class TestRepositorioMisionesEnMemoria(unittest.TestCase):
         mision.modificar(alumno=otro_alumno)
         self.repositorio.guardar(mision)
 
-        registrada, = self.repositorio.listar()
+        (registrada,) = self.repositorio.listar()
         self.assertIs(registrada, mision)
         self.assertIs(registrada.alumno, otro_alumno)
 
@@ -120,7 +114,7 @@ class TestRepositorioIncidenciasEnMemoria(unittest.TestCase):
         incidencia.modificar(EstadoIncidencia.CERRADA)
         self.repositorio.guardar(incidencia)
 
-        registrada, = self.repositorio.listar()
+        (registrada,) = self.repositorio.listar()
         self.assertIs(registrada, incidencia)
         self.assertIs(registrada.estado, EstadoIncidencia.CERRADA)
 

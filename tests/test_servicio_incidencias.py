@@ -79,9 +79,7 @@ class TestServicioIncidencias(unittest.TestCase):
         self.assertIs(self.aeronave.estado, EstadoAeronave.NO_DISPONIBLE)
 
     def test_reabrir_como_bloqueante_aplica_el_bloqueo(self):
-        incidencia = self.servicio.registrar(
-            Actor.OPERACIONES, "PDS-01", EstadoIncidencia.CERRADA
-        )
+        incidencia = self.servicio.registrar(Actor.OPERACIONES, "PDS-01", EstadoIncidencia.CERRADA)
         self.servicio.modificar(
             Actor.MANTENIMIENTO,
             incidencia,
@@ -166,9 +164,7 @@ class TestServicioIncidencias(unittest.TestCase):
         self.assertIs(self.aeronave.estado, EstadoAeronave.DISPONIBLE)
 
     def test_modificar_una_incidencia_no_reincorpora_su_aeronave_retirada(self):
-        incidencia = self.servicio.registrar(
-            Actor.OPERACIONES, "PDS-01", EstadoIncidencia.CERRADA
-        )
+        incidencia = self.servicio.registrar(Actor.OPERACIONES, "PDS-01", EstadoIncidencia.CERRADA)
         ServicioAeronaves(self.aeronaves).eliminar(Actor.OPERACIONES, "PDS-01")
         self.servicio.modificar(
             Actor.MANTENIMIENTO,

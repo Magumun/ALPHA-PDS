@@ -20,9 +20,7 @@ class Mision(ABC):
     def aeronave(self) -> Aeronave:
         return self._aeronave
 
-    def modificar(
-        self, *, alumno: Alumno | None = None, aeronave: Aeronave | None = None
-    ) -> None:
+    def modificar(self, *, alumno: Alumno | None = None, aeronave: Aeronave | None = None) -> None:
         if alumno is not None:
             self._validar_alumno(alumno)
         if aeronave is not None and aeronave is not self._aeronave:

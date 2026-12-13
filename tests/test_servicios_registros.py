@@ -31,7 +31,7 @@ class TestServicioAeronaves(unittest.TestCase):
         duplicada = Aeronave("PDS-01", "Otro modelo", EstadoAeronave.DISPONIBLE)
         with self.assertRaises(ValueError):
             self.servicio.registrar(Actor.OPERACIONES, duplicada)
-        registrada, = self.repositorio.listar()
+        (registrada,) = self.repositorio.listar()
         self.assertIs(registrada, self.aeronave)
         self.assertIs(registrada.estado, EstadoAeronave.EN_MANTENIMIENTO)
 

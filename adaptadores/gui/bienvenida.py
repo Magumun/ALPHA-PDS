@@ -1,7 +1,13 @@
 from PySide6.QtCore import QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPen
 from PySide6.QtWidgets import (
-    QFrame, QGridLayout, QHBoxLayout, QPushButton, QScrollArea, QVBoxLayout, QWidget,
+    QFrame,
+    QGridLayout,
+    QHBoxLayout,
+    QPushButton,
+    QScrollArea,
+    QVBoxLayout,
+    QWidget,
 )
 
 from aplicacion.actor import Actor
@@ -9,14 +15,21 @@ from aplicacion.actor import Actor
 from .componentes import etiqueta
 from .iconos import icono
 
-
 NOMBRE_APLICACION = "SIGEA"
 NOMBRE_COMPLETO = "Sistema Integrado de Gestión de Escuadrón Aéreo"
 
 _PERFILES = {
-    Actor.OPERACIONES: ("misiones", "#24598a", "operaciones", "Flota, pilotos, misiones e incidencias."),
+    Actor.OPERACIONES: (
+        "misiones",
+        "#24598a",
+        "operaciones",
+        "Flota, pilotos, misiones e incidencias.",
+    ),
     Actor.MANTENIMIENTO: (
-        "mantenimiento", "#895211", "mantenimiento", "Incidencias y disponibilidad de aeronaves.",
+        "mantenimiento",
+        "#895211",
+        "mantenimiento",
+        "Incidencias y disponibilidad de aeronaves.",
     ),
     Actor.PILOTO: ("piloto", "#116d70", "piloto", "Consulta de aeronaves, pilotos y misiones."),
 }
@@ -131,7 +144,9 @@ class Bienvenida(QScrollArea):
         self._botones: dict[Actor, _TarjetaPerfil] = {}
         for actor in _PERFILES:
             tarjeta = _TarjetaPerfil(actor)
-            tarjeta.clicked.connect(lambda _marcada=False, perfil=actor: self.perfil_elegido.emit(perfil))
+            tarjeta.clicked.connect(
+                lambda _marcada=False, perfil=actor: self.perfil_elegido.emit(perfil)
+            )
             self._botones[actor] = tarjeta
         layout.addLayout(self._tarjetas)
         nota = etiqueta(
