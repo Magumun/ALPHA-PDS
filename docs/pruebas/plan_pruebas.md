@@ -1,20 +1,41 @@
-# Plan de pruebas
+# Plan y resultados de pruebas
 
-## Fase 0: verificaciones de infraestructura
+## Infraestructura
 
-Las pruebas Pytest importan los paquetes del proyecto, comprueban los archivos fundamentales, contrastan la configuración de Python con CI, validan los YAML de las plantillas y comprueban la secuencia RF-01 a RF-16 en el registro y la matriz. No ejecutan una aplicación ni cubren requisitos funcionales.
+Las 12 pruebas de infraestructura con pytest comprueban paquetes, archivos fundamentales, configuración, YAML y secuencia RF-01 a RF-16. No acreditan comportamiento funcional.
 
-Ejecuta `python -m ruff check .`, `python -m ruff format --check .` y `python -m pytest` con `.venv`. Los resultados que se hayan observado figuran en las [evidencias del repositorio](../repositorio/07_evidencias.md).
+## SIGEA: pruebas automatizadas
 
-## Fases posteriores: pruebas funcionales previstas
+| Nivel | Archivos | Cobertura |
+| --- | --- | --- |
+| Dominio | `tests/test_aeronave.py`, `test_piloto.py`, `test_mision.py`, `test_incidencia.py` | Estados, especializaciones, invariantes y rechazo sin mutación parcial. |
+| Persistencia | `tests/test_persistencia_memoria.py` | Altas, bajas, búsquedas, referencias y filtrado. |
+| Aplicación | `tests/test_servicios_registros.py`, `test_servicio_misiones.py`, `test_servicio_incidencias.py` | Coordinación, permisos, asignaciones y disponibilidad. |
+| Selectores | `tests/test_selectores_aplicacion.py` | Permisos, privacidad del ID y referencias. |
 
-| Nivel | Qué se verificará cuando exista implementación |
-| --- | --- |
-| Dominio | Atributos, especializaciones, estados permitidos de aeronaves e incidencias e invariantes de las asignaciones. |
-| Aplicación | Coordinación con repositorios inyectados, validación de todos los cambios antes de modificar objetos y reglas de los actores. |
-| Adaptadores | Cumplimiento de los contratos de repositorio y conexión de la interfaz con los servicios sin duplicar reglas. |
-| Integración | Recorridos entre capas de acuerdo con el alcance aprobado, usando datos y almacenamiento de prueba. |
+La [matriz de trazabilidad](../requisitos/matriz_trazabilidad.md) vincula los RF, casos de aceptación y pruebas existentes. Usar exclusivamente datos ficticios.
 
-La [matriz de trazabilidad](../requisitos/matriz_trazabilidad.md) define CP-01 a CP-16. Prioriza casos de rechazo de aeronaves no disponibles o retiradas, instructor ausente, modificación inválida sin efectos parciales y recuperación de disponibilidad impedida por un bloqueo abierto. Para CP-12 no se diseña un resultado hasta que se aclare qué significa la consulta en el alcance aprobado. No se introducen restricciones nuevas solo para facilitar pruebas.
+## Resultados comunicados por Codex
 
-Cuando se ejecuten, registra identificador del caso, RF, commit o PR, entorno, resultado y evidencia revisable. Usa datos completamente ficticios. Un caso no ejecutado no equivale a un fallo ni a un éxito. Solo cambia el estado a Verificado si se ejecutaron los casos exigidos y se puede consultar el resultado.
+| Fase | Ejecutadas | Superadas | Fallidas |
+| --- | --- | --- | --- |
+| Dominio | 24 | 24 | 0 |
+| Puertos | 28 | 28 | 0 |
+| Persistencia | 34 | 34 | 0 |
+| Servicios | 60 | 60 | 0 |
+| GUI | 63 | 63 | 0 |
+| Empaquetado | 63 | 63 | 0 |
+| Integración fcd516d: SIGEA + infraestructura | 75 | 75 | 0 |
+
+Los recuentos de fases son acumulados; en la fase de puertos se incluyen cuatro comprobaciones puntuales, no sumables como tests permanentes. Verificación manual de Codex: tres perfiles, teclado, conservación de registros; ejecutable abierto con doble clic, alta de aeronave, consulta como Piloto y bloqueo por incidencia. No se ha comprobado en Windows sin Python instalado.
+
+## Repetición desde la raíz
+
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe -m ruff format --check .
+```
+
+En integración se comunicaron 4 avisos de Ruff de orden de imports y 15 archivos susceptibles de reformateo. No declarar CI satisfactoria hasta observar la ejecución. Registrar cada comprobación con RF, commit, entorno, resultado y evidencia; no marcar Verificado por una mera implementación.

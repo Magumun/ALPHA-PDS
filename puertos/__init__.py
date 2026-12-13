@@ -1,1 +1,1 @@
-"""Paquete reservado para los contratos de los repositorios."""
+"""Contratos de repositorio que requiere la capa de aplicación."""

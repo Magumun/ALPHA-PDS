@@ -1,1 +1,1 @@
-"""Adaptadores de entrada y salida del sistema."""
+"""Adaptadores de PDS."""

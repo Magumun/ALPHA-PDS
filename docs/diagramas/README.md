@@ -1,6 +1,18 @@
 # Diagramas
 
-- [Arquitectura hexagonal](../arquitectura/arquitectura_hexagonal.md).
-- [Flujo de trabajo](../metodologia/metodologia.md).
+## Casos de uso — Hito 2
 
-El diagrama de casos de uso de Hito 1 está validado. No se ha recibido una copia autorizada para incorporarla aquí. Para el informe se utilizará el original o una exportación autorizada y revisada por Marcos. No se sustituye por estos diagramas.
+Versión validada del diagrama de SIGEA, con los tres actores, los 16 requisitos funcionales y las relaciones aprobadas.
+
+- [Diagrama visual (SVG)](Diagrama_Casos_de_Uso_Hito2_final.svg).
+- [Fuente editable PlantUML](Diagrama_Casos_de_Uso_Hito2_final.puml).
+
+![Diagrama de casos de uso de Hito 2](Diagrama_Casos_de_Uso_Hito2_final.svg)
+
+## Documentación relacionada
+
+- [Requisitos funcionales](../../FEATURES.md).
+- [Arquitectura hexagonal](../arquitectura/arquitectura_hexagonal.md).
+- [Metodología](../metodologia/metodologia.md).
+
+El diagrama de Hito 1 se conserva como antecedente de la práctica; esta versión corresponde al alcance actualizado de Hito 2.

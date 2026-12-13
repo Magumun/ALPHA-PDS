@@ -1,1 +1,1 @@
-"""Paquete reservado para coordinar los casos de uso."""
+"""Casos de uso de PDS."""
